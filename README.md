@@ -1,4 +1,4 @@
-# Booking.com - Clone
+# shamstay.com - Clone
 
 
 ## Team members:
