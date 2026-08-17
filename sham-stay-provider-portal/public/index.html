@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sham Stay — سجّل كمزوّد خدمة</title>
+<meta name="description" content="سجّل شقتك المفروشة أو غرفتك الفندقية أو مزرعتك كمزوّد خدمة مؤسِّس في منصة Sham Stay قبل انطلاقها." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="icon" href="/img/logo-mark.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <img src="/img/logo-mark.svg" alt="Sham&nbsp;Stay" />
+    <span class="wordmark"><span class="sham">sham</span><span class="stay">stay</span></span>
+  </a>
+  <nav>
+    <a href="/login.html">تسجيل الدخول</a>
+    <a class="btn btn-primary btn-sm" href="/register.html">سجّل كمزود خدمة</a>
+  </nav>
+</header>
+
+<!-- ===================== HERO: THE THRESHOLD ===================== -->
+<section class="hero-threshold reveal">
+  <div class="hero-copy">
+    <h1 class="display">كن من أوائل مؤسّسي Sham&nbsp;Stay</h1>
+    <p class="lede">
+      المنصة لم تنطلق بعد. نبحث الآن عن أول مجموعة من مزوّدي الخدمة —
+      أصحاب الشقق المفروشة والغرف الفندقية والمزارع في سوريا — لينضموا
+      كمؤسِّسين قبل أن تُفتَح المنصة للعامة.
+    </p>
+  </div>
+
+  <div class="hero-illustration-wrap">
+    <svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي لواجهة بيت دمشقي تقليدي وباب مقنطر يفضي إلى فناء داخلي">
+      <defs>
+        <clipPath id="doorway-clip">
+          <path d="M326,640 L326,330 Q326,106 480,106 Q634,106 634,330 L634,640 Z"/>
+        </clipPath>
+        <radialGradient id="courtyard-glow" cx="50%" cy="28%" r="75%">
+          <stop offset="0%" stop-color="#FCF3DF"/>
+          <stop offset="65%" stop-color="#F0D9B6"/>
+          <stop offset="100%" stop-color="#D9AE82"/>
+        </radialGradient>
+        <filter id="frame-shadow" x="-30%" y="-10%" width="160%" height="140%">
+          <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#2f2115" flood-opacity="0.28"/>
+        </filter>
+      </defs>
+
+      <!-- facade wall -->
+      <rect x="0" y="0" width="960" height="640" fill="#F3EBDA"/>
+
+      <!-- ground plinth banding (ablaq stripe) -->
+      <g opacity="0.5">
+        <rect x="0" y="602" width="960" height="38" fill="#E5D3AE"/>
+        <rect x="0" y="602" width="30" height="38" fill="#453626" opacity="0.12"/>
+        <rect x="60" y="602" width="30" height="38" fill="#453626" opacity="0.12"/>
+        <rect x="120" y="602" width="30" height="38" fill="#453626" opacity="0.12"/>
+        <rect x="180" y="602" width="30" height="38" fill="#453626" opacity="0.12"/>
+        <rect x="750" y="602" width="30" height="38" fill="#453626" opacity="0.12"/>
+        <rect x="810" y="602" width="30" height="38" fill="#453626" opacity="0.12"/>
+        <rect x="870" y="602" width="30" height="38" fill="#453626" opacity="0.12"/>
+        <rect x="930" y="602" width="30" height="38" fill="#453626" opacity="0.12"/>
+      </g>
+
+      <!-- qamariya roundel windows -->
+      <g stroke="#453626" stroke-opacity="0.45" fill="none">
+        <circle cx="150" cy="270" r="52"/>
+        <circle cx="150" cy="270" r="36"/>
+        <path d="M150,218 L150,322 M98,270 L202,270 M113,233 L187,307 M113,307 L187,233"/>
+      </g>
+      <g stroke="#453626" stroke-opacity="0.45" fill="none">
+        <circle cx="810" cy="270" r="52"/>
+        <circle cx="810" cy="270" r="36"/>
+        <path d="M810,218 L810,322 M758,270 L862,270 M773,233 L847,307 M773,307 L847,233"/>
+      </g>
+
+      <!-- courtyard glimpse, clipped by the doorway and revealed on load -->
+      <g clip-path="url(#doorway-clip)">
+        <g id="courtyard-scene">
+          <rect x="290" y="60" width="380" height="600" fill="url(#courtyard-glow)"/>
+
+          <!-- tiled courtyard floor -->
+          <g opacity="0.55">
+            <rect x="326" y="580" width="26" height="26" fill="#B87549" transform="rotate(45 339 593)"/>
+            <rect x="366" y="580" width="26" height="26" fill="#FBF7EF" transform="rotate(45 379 593)"/>
+            <rect x="406" y="580" width="26" height="26" fill="#B87549" transform="rotate(45 419 593)"/>
+            <rect x="446" y="580" width="26" height="26" fill="#FBF7EF" transform="rotate(45 459 593)"/>
+            <rect x="486" y="580" width="26" height="26" fill="#B87549" transform="rotate(45 499 593)"/>
+            <rect x="526" y="580" width="26" height="26" fill="#FBF7EF" transform="rotate(45 539 593)"/>
+            <rect x="566" y="580" width="26" height="26" fill="#B87549" transform="rotate(45 579 593)"/>
+            <rect x="606" y="580" width="26" height="26" fill="#FBF7EF" transform="rotate(45 619 593)"/>
+          </g>
+
+          <!-- citrus tree, set to the side so it clears the door leaf -->
+          <path d="M602,600 Q600,520 604,460" stroke="#7A573E" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="600" cy="430" r="46" fill="#7F9073"/>
+          <circle cx="566" cy="410" r="34" fill="#8CA07E"/>
+          <circle cx="634" cy="416" r="30" fill="#728362"/>
+          <circle cx="586" cy="412" r="6" fill="#CD8E63"/>
+          <circle cx="614" cy="440" r="6.5" fill="#B87549"/>
+          <circle cx="576" cy="438" r="5.5" fill="#CD8E63"/>
+          <circle cx="628" cy="398" r="5.5" fill="#CD8E63"/>
+        </g>
+      </g>
+
+      <!-- doorframe -->
+      <path
+        fill-rule="evenodd"
+        fill="#453626"
+        filter="url(#frame-shadow)"
+        d="M310,640 L310,330 Q310,90 480,90 Q650,90 650,330 L650,640 L634,640 L634,330 Q634,106 480,106 Q326,106 326,330 L326,640 Z"
+      />
+    </svg>
+
+    <a class="door-cta" href="/register.html">
+      <span class="knock" aria-hidden="true"></span>
+      <span class="door-cta-label">ابدأ التسجيل</span>
+    </a>
+  </div>
+
+  <a class="hero-secondary-link" href="/login.html">لدي حساب بالفعل — تسجيل الدخول</a>
+</section>
+
+<div class="arcade-divider" role="presentation"></div>
+
+<!-- ===================== POSITIONING ===================== -->
+<section class="container" style="max-width:760px; text-align:center; padding-top:56px; padding-bottom:8px;">
+  <p class="lede reveal" style="margin:0 auto; max-width:620px;">
+    لا حجوزات بعد، ولا أرقام نستعرضها — المنصة في مرحلة التأسيس. وهذا بالضبط
+    ما يجعل التسجيل الآن مختلفاً: طلبك يُراجَع بعناية من فريق صغير، لا يضيع
+    بين آلاف الطلبات، وأنت من يحدّد شكل الشبكة الأولى من مزوّدي الخدمة.
+  </p>
+</section>
+
+<!-- ===================== THE PATH (how it works) ===================== -->
+<section class="container wide path-section reveal" style="padding-top:64px;">
+  <h2 class="display" style="font-size:clamp(1.6rem,1.4rem+1vw,2.2rem); text-align:center; margin-bottom:56px;">
+    من الباب إلى الفناء
+  </h2>
+
+  <ol class="path-list">
+    <li class="path-step path-step-lead">
+      <span class="path-medallion" aria-hidden="true">
+        <svg viewBox="0 0 60 60"><path d="M12,58 L12,26 Q12,8 30,8 Q48,8 48,26 L48,58" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+      </span>
+      <div class="path-text">
+        <h3>سجّل بياناتك الأساسية</h3>
+        <p>اسمك، هاتفك، مدينتك، ونوع الخدمة التي تقدّمها — شقة مفروشة، غرفة
+        فندقية، أو مزرعة. أقل من ثلاث دقائق.</p>
+      </div>
+    </li>
+    <li class="path-step">
+      <span class="path-medallion" aria-hidden="true">
+        <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="21" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M22,30 L28,36 L39,23" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div class="path-text">
+        <h3>يراجع فريقنا طلبك</h3>
+        <p>مراجعة يدوية من فريق Sham&nbsp;Stay — لا خوارزمية عمياء، ولا انتظار غير مبرَّر.</p>
+      </div>
+    </li>
+    <li class="path-step">
+      <span class="path-medallion" aria-hidden="true">
+        <svg viewBox="0 0 60 60"><path d="M30,10 L38,26 L30,44 L22,26 Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/></svg>
+      </span>
+      <div class="path-text">
+        <h3>تابع حالة الطلب في أي وقت</h3>
+        <p>سجّل الدخول لترى إن كان طلبك قيد المراجعة، مقبولاً، أو بحاجة لتوضيح.</p>
+      </div>
+    </li>
+    <li class="path-step">
+      <span class="path-medallion" aria-hidden="true">
+        <svg viewBox="0 0 60 60"><path d="M15,40 Q30,15 45,40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="30" cy="44" r="4" fill="currentColor"/></svg>
+      </span>
+      <div class="path-text">
+        <h3>ادخل الفناء مع الأوائل</h3>
+        <p>بعد القبول، يتواصل معك فريقنا للخطوات التالية قبل انطلاق المنصة للعامة.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<div class="arcade-divider" role="presentation" style="margin-top:60px;"></div>
+
+<!-- ===================== SERVICE NICHES ===================== -->
+<section class="container wide reveal" style="padding-top:60px;">
+  <h2 class="display" style="font-size:clamp(1.6rem,1.4rem+1vw,2.2rem); text-align:center; margin-bottom:12px;">
+    أي باب يخصّك؟
+  </h2>
+  <p class="lede" style="text-align:center; margin:0 auto 44px;">ثلاثة أنواع من الخدمة يمكن تسجيلها على المنصة.</p>
+
+  <div class="niche-row">
+    <div class="niche-tile">
+      <svg class="niche-plate" viewBox="0 0 200 90"><path d="M0,90 L0,46 Q0,4 100,4 Q200,4 200,46 L200,90 Z" fill="#F3EBDA"/></svg>
+      <svg class="niche-icon" viewBox="0 0 48 48"><path d="M10,42 V20 L24,9 L38,20 V42 Z" fill="none" stroke="#453626" stroke-width="2.6" stroke-linejoin="round"/><rect x="17" y="26" width="6" height="6" fill="none" stroke="#453626" stroke-width="2.2"/><rect x="25" y="26" width="6" height="6" fill="none" stroke="#453626" stroke-width="2.2"/></svg>
+      <h3>شقة مفروشة</h3>
+      <p>وحدة سكنية جاهزة للإقامة القصيرة أو المتوسطة.</p>
+    </div>
+    <div class="niche-tile">
+      <svg class="niche-plate" viewBox="0 0 200 90"><path d="M0,90 L0,46 Q0,4 100,4 Q200,4 200,46 L200,90 Z" fill="#F3EBDA"/></svg>
+      <svg class="niche-icon" viewBox="0 0 48 48"><path d="M6,36 V16 M6,36 H42 V28 Q42,24 38,24 H14 V16" fill="none" stroke="#453626" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6,24 H30 Q34,24 34,28" fill="none" stroke="#453626" stroke-width="2.2"/><line x1="4" y1="40" x2="44" y2="40" stroke="#453626" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <h3>غرفة فندقية</h3>
+      <p>غرفة أو مجموعة غرف ضمن فندق أو منشأة سياحية.</p>
+    </div>
+    <div class="niche-tile">
+      <svg class="niche-plate" viewBox="0 0 200 90"><path d="M0,90 L0,46 Q0,4 100,4 Q200,4 200,46 L200,90 Z" fill="#F3EBDA"/></svg>
+      <svg class="niche-icon" viewBox="0 0 48 48"><path d="M24,42 V26" stroke="#453626" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="17" r="10" fill="none" stroke="#453626" stroke-width="2.4"/><circle cx="15" cy="24" r="7" fill="none" stroke="#453626" stroke-width="2.2"/><circle cx="33" cy="24" r="7" fill="none" stroke="#453626" stroke-width="2.2"/></svg>
+      <h3>مزرعة</h3>
+      <p>مساحة ريفية للإقامة أو الفعاليات ضمن طبيعة سورية.</p>
+    </div>
+  </div>
+</section>
+
+<div class="arcade-divider" role="presentation" style="margin-top:60px;"></div>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="container reveal" style="text-align:center; padding-top:60px; padding-bottom:20px;">
+  <h2 class="display" style="font-size:clamp(1.5rem,1.3rem+1vw,2rem);">الباب مفتوح للأوائل فقط</h2>
+  <p class="lede" style="margin:14px auto 28px;">سجّل الآن، وكن جزءاً من أول شبكة مزوّدي خدمة في Sham&nbsp;Stay.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="/register.html">ابدأ التسجيل الآن</a>
+    <a class="btn btn-outline" href="/login.html">لدي حساب — تسجيل الدخول</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p class="subline-ar" style="margin-bottom:10px;">فنادق · شقق · فيلات · مزارع</p>
+  <p style="margin:0;">© Sham&nbsp;Stay — جميع الحقوق محفوظة · <a href="/admin-login.html">دخول الأدمن</a></p>
+</footer>
+
+<script src="/js/reveal.js"></script>
+</body>
+</html>

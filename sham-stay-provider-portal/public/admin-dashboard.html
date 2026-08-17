@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>لوحة تحكم الأدمن — Sham Stay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="icon" href="/img/logo-mark.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <img src="/img/logo-mark.svg" alt="Sham&nbsp;Stay" />
+    <span class="wordmark"><span class="sham">sham</span><span class="stay">stay</span></span>
+  </a>
+  <nav>
+    <a href="#" id="logoutLink">تسجيل الخروج</a>
+  </nav>
+</header>
+
+<div class="container wide">
+  <div class="page-header">
+    <h1>طلبات تسجيل مزودي الخدمة</h1>
+    <div class="filters">
+      <select id="statusFilter">
+        <option value="">كل الحالات</option>
+        <option value="pending">قيد المراجعة</option>
+        <option value="approved">مقبول</option>
+        <option value="rejected">مرفوض</option>
+      </select>
+      <input type="text" id="searchBox" placeholder="بحث بالاسم أو البريد أو الهاتف..." />
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table" id="providersTable">
+      <thead>
+        <tr>
+          <th>الاسم</th>
+          <th>الهاتف</th>
+          <th>البريد الإلكتروني</th>
+          <th>المدينة</th>
+          <th>نوع الخدمة</th>
+          <th>تاريخ التسجيل</th>
+          <th>الحالة</th>
+          <th>الوثيقة</th>
+          <th>إجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="providersBody"></tbody>
+    </table>
+  </div>
+
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <img class="apricot-branch" src="/img/apricot-branch.svg" alt="" aria-hidden="true" />
+    لا توجد طلبات مطابقة.
+  </div>
+</div>
+
+<footer class="site-footer">© Sham&nbsp;Stay — جميع الحقوق محفوظة</footer>
+
+<!-- نافذة تفاصيل الطلب -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <div class="modal-niche">
+      <h3 id="detailName">—</h3>
+      <p class="modal-sub" id="detailSubtitle">—</p>
+      <button class="modal-close" id="detailClose" aria-label="إغلاق">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-scroll">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">الهاتف</span>
+          <span class="detail-value"><a id="detailPhone" href="#">—</a></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">البريد الإلكتروني</span>
+          <span class="detail-value"><a id="detailEmail" href="#">—</a></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">المدينة</span>
+          <span class="detail-value" id="detailCity">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">نوع الخدمة</span>
+          <span class="detail-value" id="detailServiceType">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">عدد الوحدات التقريبي</span>
+          <span class="detail-value" id="detailUnits">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">الحالة</span>
+          <span class="detail-value"><span class="status-badge" id="detailStatus"></span></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">تاريخ التسجيل</span>
+          <span class="detail-value" id="detailCreatedAt">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">آخر تحديث</span>
+          <span class="detail-value" id="detailUpdatedAt">—</span>
+        </div>
+      </div>
+
+      <h4 class="detail-section-title">وصف المزوّد للعقار أو الخدمة</h4>
+      <p class="detail-value longtext" id="detailDescription">—</p>
+
+      <h4 class="detail-section-title">وثيقة الإثبات</h4>
+      <div id="detailDocWrap">
+        <div class="doc-card" id="detailDocCard" style="display:none;">
+          <svg class="doc-card-icon" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <path d="M20 4H10a2.5 2.5 0 0 0-2.5 2.5v21A2.5 2.5 0 0 0 10 30h14a2.5 2.5 0 0 0 2.5-2.5V11L20 4Z"
+                  stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M20 4v7.5h7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span class="doc-card-body">
+            <span class="doc-card-name" id="detailDocName"></span>
+            <span class="doc-card-meta" id="detailDocMeta"></span>
+          </span>
+          <a class="btn btn-outline btn-sm" id="detailDocLink" href="#" target="_blank" rel="noopener">فتح</a>
+        </div>
+        <img class="detail-doc-preview" id="detailDocPreview" alt="معاينة وثيقة الإثبات" style="display:none;" />
+        <p class="detail-value empty" id="detailDocEmpty" style="display:none;">
+          لم يرفق المزوّد وثيقة إثبات.
+        </p>
+      </div>
+
+      <div id="detailNoteWrap" style="display:none;">
+        <h4 class="detail-section-title">ملاحظة فريق المراجعة الحالية</h4>
+        <p class="detail-note" id="detailNote"></p>
+      </div>
+    </div>
+
+    <div class="modal-footer" id="detailActions"></div>
+  </div>
+</div>
+
+<!-- نافذة تأكيد تغيير الحالة -->
+<div class="modal-backdrop" id="statusModal">
+  <div class="modal">
+    <h3 id="modalTitle">تحديث حالة الطلب</h3>
+    <div class="field">
+      <label for="modalNote">ملاحظة (اختياري — ستصل للمزود عبر البريد)</label>
+      <textarea id="modalNote" placeholder="مثال: الرجاء رفع صورة أوضح لإثبات الملكية."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" id="modalCancel">إلغاء</button>
+      <button class="btn btn-primary btn-sm" id="modalConfirm">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

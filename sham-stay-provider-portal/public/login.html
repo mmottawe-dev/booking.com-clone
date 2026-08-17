@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>تسجيل الدخول — Sham Stay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="icon" href="/img/logo-mark.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <img src="/img/logo-mark.svg" alt="Sham&nbsp;Stay" />
+    <span class="wordmark"><span class="sham">sham</span><span class="stay">stay</span></span>
+  </a>
+  <nav>
+    <a href="/register.html">تسجيل جديد</a>
+  </nav>
+</header>
+
+<div class="container" style="max-width:460px;">
+  <div class="card niche">
+    <svg class="niche-cap" viewBox="0 0 200 90" aria-hidden="true">
+      <path d="M0,90 L0,46 Q0,4 100,4 Q200,4 200,46 L200,90 Z" fill="#453626"/>
+      <circle cx="100" cy="40" r="10" fill="none" stroke="#FBF7EF" stroke-width="2.6"/>
+      <line x1="100" y1="50" x2="100" y2="68" stroke="#FBF7EF" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="100" y1="59" x2="108" y2="59" stroke="#FBF7EF" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="100" y1="67" x2="106" y2="67" stroke="#FBF7EF" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <div class="niche-body">
+    <h2 class="form-title">تسجيل دخول مزود الخدمة</h2>
+    <p class="form-subtitle">سجّل الدخول لمتابعة حالة طلب انضمامك إلى Sham&nbsp;Stay.</p>
+
+    <div class="banner error" id="formError"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="field" data-field="email">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" />
+        <div class="error-msg"></div>
+      </div>
+      <div class="field" data-field="password">
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" />
+        <div class="error-msg"></div>
+        <p style="margin:8px 0 0; font-size:13px;">
+          <a href="/forgot-password.html">نسيت كلمة المرور؟</a>
+        </p>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;" id="submitBtn">
+        تسجيل الدخول
+      </button>
+
+      <p class="form-footer">ليس لديك حساب؟ <a href="/register.html">سجّل كمزود خدمة</a></p>
+    </form>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">© Sham&nbsp;Stay — جميع الحقوق محفوظة</footer>
+
+<script src="/js/login.js"></script>
+</body>
+</html>
