@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>تسجيل مزود خدمة — Sham Stay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="icon" href="/img/logo-mark.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <img src="/img/logo-mark.svg" alt="Sham&nbsp;Stay" />
+    <span class="wordmark"><span class="sham">sham</span><span class="stay">stay</span></span>
+  </a>
+  <nav>
+    <a href="/login.html">لدي حساب بالفعل</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card niche">
+    <svg class="niche-cap" viewBox="0 0 200 90" aria-hidden="true">
+      <path d="M0,90 L0,46 Q0,4 100,4 Q200,4 200,46 L200,90 Z" fill="#453626"/>
+      <path d="M88,66 V40 Q88,26 100,26 Q112,26 112,40 V66 Z" fill="none" stroke="#FBF7EF" stroke-width="2.6"/>
+      <circle cx="100" cy="52" r="2.6" fill="#FBF7EF"/>
+    </svg>
+    <div class="niche-body">
+    <h2 class="form-title">تسجيل مزود خدمة جديد</h2>
+    <p class="form-subtitle">
+      عبّئ البيانات التالية للانضمام إلى شبكة مزودي الخدمة (المضيفين) في Sham&nbsp;Stay.
+      سيراجع فريقنا طلبك ويمكنك متابعة الحالة بعد تسجيل الدخول.
+    </p>
+
+    <div class="banner error" id="formError"></div>
+    <div class="banner success" id="formSuccess"></div>
+
+    <form id="registerForm" novalidate>
+      <div class="field" data-field="fullName">
+        <label for="fullName">الاسم الكامل *</label>
+        <input type="text" id="fullName" name="fullName" placeholder="مثال: أحمد الحلبي" />
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="field" data-field="phone">
+          <label for="phone">رقم الهاتف *</label>
+          <input type="tel" id="phone" name="phone" placeholder="0999xxxxxx" />
+          <div class="error-msg"></div>
+        </div>
+        <div class="field" data-field="email">
+          <label for="email">البريد الإلكتروني *</label>
+          <input type="email" id="email" name="email" placeholder="example@email.com" />
+          <div class="error-msg"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field" data-field="password">
+          <label for="password">كلمة المرور *</label>
+          <input type="password" id="password" name="password" placeholder="6 أحرف على الأقل" />
+          <div class="error-msg"></div>
+        </div>
+        <div class="field" data-field="city">
+          <label for="city">المدينة *</label>
+          <input type="text" id="city" name="city" placeholder="مثال: دمشق" />
+          <div class="error-msg"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field" data-field="serviceType">
+          <label for="serviceType">نوع الخدمة المقدَّمة *</label>
+          <select id="serviceType" name="serviceType">
+            <option value="">اختر النوع</option>
+            <option value="apartment">شقة مفروشة</option>
+            <option value="hotel_room">غرفة فندقية</option>
+            <option value="farm">مزرعة</option>
+          </select>
+          <div class="error-msg"></div>
+        </div>
+        <div class="field" data-field="unitsCount">
+          <label for="unitsCount">عدد الوحدات التقريبي</label>
+          <input type="number" id="unitsCount" name="unitsCount" min="1" placeholder="اختياري" />
+        </div>
+      </div>
+
+      <div class="field" data-field="description">
+        <label for="description">وصف مختصر (اختياري)</label>
+        <textarea id="description" name="description" placeholder="أخبرنا قليلاً عن العقار أو الخدمة التي تقدّمها..."></textarea>
+      </div>
+
+      <div class="file-field" data-field="document">
+        <label for="document">وثيقة إثبات (اختياري)</label>
+        <div class="file-drop" id="fileDrop">
+          <svg class="file-drop-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M23 5H11a3 3 0 0 0-3 3v24a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V14L23 5Z"
+                  stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M23 5v9h9" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M20 27v-9m0 0-4 4m4-4 4 4"
+                  stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="file-drop-text">
+            <span class="file-drop-title" id="fileDropTitle">اختر ملفاً أو اسحبه إلى هنا</span>
+            <span class="file-drop-hint" id="fileDropHint">
+              صورة الهوية أو ما يثبت ملكيتك للعقار — JPG أو PNG أو WEBP أو PDF، بحد أقصى 5 ميغابايت
+            </span>
+          </span>
+          <input type="file" id="document" name="document"
+                 accept="image/jpeg,image/png,image/webp,application/pdf"
+                 aria-describedby="fileDropHint" />
+          <button type="button" class="file-clear" id="fileClear" hidden>إزالة</button>
+        </div>
+        <div class="error-msg"></div>
+        <p class="file-drop-hint" style="margin-top:8px;">
+          يسرّع إرفاق الوثيقة مراجعة طلبك. يمكنك تخطّيها الآن ورفعها لاحقاً من صفحة متابعة الطلب.
+        </p>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;" id="submitBtn">
+        إرسال طلب التسجيل
+      </button>
+
+      <p class="form-footer">لديك حساب بالفعل؟ <a href="/login.html">تسجيل الدخول</a></p>
+    </form>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">© Sham&nbsp;Stay — جميع الحقوق محفوظة</footer>
+
+<script src="/js/file-field.js"></script>
+<script src="/js/register.js"></script>
+</body>
+</html>

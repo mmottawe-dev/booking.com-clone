@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scroll-Linked Navigation</title>
+<meta name="description" content="Building an accessible scrollspy: a sticky On this page rail driven by IntersectionObserver, with exactly one aria-current link." />
+<link rel="stylesheet" href="./scrollspy.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <h1>Scroll-Linked Navigation</h1>
+  <span class="kicker">Interface notes</span>
+</header>
+
+<div class="layout">
+
+  <!-- The rail. Labelled by its own heading, so assistive tech announces
+       "On this page, navigation" rather than an anonymous nav landmark. -->
+  <nav class="toc" id="toc" aria-labelledby="toc-heading">
+    <h2 class="toc-heading" id="toc-heading">On this page</h2>
+    <div class="toc-list-wrap">
+      <!-- Sibling of the list, not inside it: an <ol> may only contain <li>,
+           and a decorative span among the items would be announced as one. -->
+      <span class="toc-indicator" id="toc-indicator" aria-hidden="true" hidden></span>
+      <ol class="toc-list">
+      <li class="toc-item"><a class="toc-link" href="#why">Why a rail at all</a></li>
+      <li class="toc-item"><a class="toc-link" href="#markup">Marking up the rail</a></li>
+      <li class="toc-item"><a class="toc-link" href="#sticky">Keeping it beside the text</a></li>
+      <li class="toc-item"><a class="toc-link" href="#observer">Watching the sections</a></li>
+      <li class="toc-item toc-item--sub"><a class="toc-link" href="#root-margin">Offsetting for the header</a></li>
+      <li class="toc-item toc-item--sub"><a class="toc-link" href="#exactly-one">Choosing exactly one</a></li>
+      <li class="toc-item"><a class="toc-link" href="#indicator">An unmistakable indicator</a></li>
+      <li class="toc-item"><a class="toc-link" href="#keyboard">Keyboard and screen readers</a></li>
+      <li class="toc-item"><a class="toc-link" href="#edge-cases">The edge cases that bite</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="article-lede">
+      A table of contents that tracks your position turns a long page from a
+      scroll into a map. It is also one of those components that looks
+      finished long before it actually is — the failure modes all live at the
+      edges, where nobody demos.
+    </p>
+
+    <section class="section" id="why" tabindex="-1">
+      <h2>Why a rail at all</h2>
+      <p>
+        Long-form pages have a wayfinding problem. A reader who lands three
+        screens deep from a search result has no idea what came before, what
+        remains, or how big the thing they have committed to is. A static list
+        of links at the top solves none of that, because by the time it
+        matters it has scrolled away.
+      </p>
+      <p>
+        A persistent rail answers all three questions at once: the full outline
+        is always visible, and a marker shows where in it you currently stand.
+        The cost is a strip of horizontal space and a modest amount of
+        JavaScript — cheap, provided the JavaScript is honest about what it
+        knows.
+      </p>
+      <p>
+        The important constraint is that the rail must never disagree with the
+        page. If the heading on screen says one thing and the rail highlights
+        another, the component is worse than no component: the reader now has
+        to work out which of the two to believe.
+      </p>
+    </section>
+
+    <section class="section" id="markup" tabindex="-1">
+      <h2>Marking up the rail</h2>
+      <p>
+        Start from markup that works with the script deleted. The rail is a
+        list of same-document fragment links, wrapped in a
+        <code>&lt;nav&gt;</code> that carries an accessible name:
+      </p>
+<pre><code>&lt;nav aria-labelledby="toc-heading"&gt;
+  &lt;h2 id="toc-heading"&gt;On this page&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href="#why"&gt;Why a rail at all&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#markup"&gt;Marking up the rail&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+      <p>
+        A page usually has more than one navigation landmark — the site header
+        is another — so naming this one is what makes it findable. Screen
+        reader users pulling up a list of landmarks see
+        <em>“On this page, navigation”</em> instead of a second unlabelled
+        <em>“navigation”</em> they have to enter to identify.
+      </p>
+      <p>
+        An ordered list is the right container: these sections have a
+        sequence, and the reader is somewhere in it. That the browser also
+        announces “list, 9 items” is a free progress indicator.
+      </p>
+      <div class="callout">
+        <p>
+          Everything the script adds is an enhancement. With JavaScript off,
+          every link still jumps to its section — the rail simply stops
+          tracking. That is a reasonable floor, and it is worth checking you
+          are still standing on it.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="sticky" tabindex="-1">
+      <h2>Keeping it beside the text</h2>
+      <p>
+        <code>position: sticky</code> does the work, but it has a habit of
+        silently doing nothing. Three conditions have to hold: the element
+        needs an inset (<code>top</code>), its containing block has to be
+        taller than it is, and no ancestor may have
+        <code>overflow</code> set to anything but <code>visible</code>.
+      </p>
+      <p>
+        That last one is the usual culprit. An <code>overflow: hidden</code>
+        several levels up — often added to contain a float or clip a
+        decoration — turns sticky into static with no warning and no console
+        message.
+      </p>
+      <p>
+        The offset itself should clear the sticky header, not sit flush
+        against the viewport top:
+      </p>
+<pre><code>.toc {
+  position: sticky;
+  top: calc(var(--header-h) + 1.25rem);
+  max-height: calc(100vh - var(--header-h) - 2.5rem);
+  overflow-y: auto;
+}</code></pre>
+      <p>
+        The <code>max-height</code> matters for outlines longer than the
+        viewport. Without it the bottom of the rail is simply unreachable —
+        it sticks, and the entries past the fold can never be scrolled to.
+      </p>
+    </section>
+
+    <section class="section" id="observer" tabindex="-1">
+      <h2>Watching the sections</h2>
+      <p>
+        The obvious implementation listens to <code>scroll</code> and measures
+        every section on every event. It works, and it costs a full layout
+        read per frame on the main thread while the user is scrolling —
+        exactly when the budget is tightest.
+      </p>
+      <p>
+        <code>IntersectionObserver</code> moves that bookkeeping off the hot
+        path. The browser tells you when a watched element crosses a boundary
+        you defined, and stays quiet otherwise.
+      </p>
+      <p>
+        The subtlety is what to do in the callback. The tempting reading is
+        “whichever entry reports <code>isIntersecting</code> is the current
+        section”, and that is where most implementations acquire their bugs.
+        A more durable arrangement treats the observer as a
+        <em>trigger</em>: it says <em>something changed, look again</em>, and
+        the decision itself is recomputed from live geometry.
+      </p>
+      <p>
+        This costs one measurement per change instead of one per frame, and it
+        sidesteps the whole class of problems where the entry list does not
+        describe the situation well enough to decide.
+      </p>
+
+      <h3 id="root-margin">Offsetting for the header</h3>
+      <p>
+        A sticky header covers the top of the viewport, so the top of the
+        viewport is the wrong place to test against. Without an offset, a
+        section becomes “current” while its heading is still behind the
+        header — the rail moves on before the reader has seen anything move.
+      </p>
+      <p>
+        <code>rootMargin</code> shrinks the observer's root to compensate.
+        A negative top margin equal to the header height slides the
+        activation zone down to just below it:
+      </p>
+<pre><code>const line = header.getBoundingClientRect().height + 12;
+
+new IntersectionObserver(onChange, {
+  rootMargin: `${-line}px 0px ${-bottom}px 0px`,
+  threshold: [0, 1],
+});</code></pre>
+      <p>
+        Measure the header rather than hardcoding its height. It changes: a
+        title wraps to two lines at narrow widths, a notification bar appears,
+        the font loads and reflows. Each of those invalidates the zone, so
+        rebuild the observer when the height actually moves.
+      </p>
+
+      <h3 id="exactly-one">Choosing exactly one</h3>
+      <p>
+        The requirement is that exactly one link carries
+        <code>aria-current</code> — never two, never zero. Assistive
+        technology announces the attribute wherever it finds it, so two
+        current links is a straightforwardly false statement about the page.
+      </p>
+      <p>
+        The rule that holds up is: <strong>the last section whose top edge is
+        at or above the activation line.</strong> Walk the sections in
+        document order, keep the last one that qualifies, stop at the first
+        that does not. Then two guards:
+      </p>
+      <ul>
+        <li>
+          If none qualifies, the reader is above the first section — mark the
+          first one anyway. Zero current links is a worse answer than a
+          slightly eager one.
+        </li>
+        <li>
+          If the page is scrolled to its end, mark the last section. A short
+          final section may never reach the activation line, and no amount of
+          scrolling will fix that, because there is no scrolling left.
+        </li>
+      </ul>
+      <p>
+        A one-pixel tolerance on the comparison is worth adding. Sub-pixel
+        layout rounding otherwise leaves a section flickering between states
+        at the exact boundary.
+      </p>
+    </section>
+
+    <section class="section" id="indicator" tabindex="-1">
+      <h2>An unmistakable indicator</h2>
+      <p>
+        A slightly darker link is not an indicator. The reader is scanning
+        prose, not studying the rail, and the marker has to be legible from
+        the corner of the eye.
+      </p>
+      <p>
+        Three signals stacked, none of which is colour on its own:
+      </p>
+      <ul>
+        <li>
+          <strong>A vertical accent bar</strong> that slides along the rail's
+          track to the active entry. Motion draws the eye to the change, and
+          position alone tells you where you are.
+        </li>
+        <li>
+          <strong>A heavier label.</strong> Weight survives greyscale,
+          low-quality displays, and every form of colour vision deficiency.
+        </li>
+        <li>
+          <strong>A colour shift</strong> to the accent, as reinforcement
+          rather than as the message.
+        </li>
+      </ul>
+      <p>
+        Animate the bar with <code>transform</code>, not <code>top</code>.
+        Transform changes are composited; <code>top</code> triggers layout on
+        every frame of the transition, in a component whose entire reason for
+        using an observer was avoiding layout during scroll.
+      </p>
+      <div class="callout">
+        <p>
+          Keep the bar hidden until the first measurement lands. An indicator
+          that renders at the top of the list and then jumps is briefly
+          telling the reader something untrue.
+        </p>
+      </div>
+      <p>
+        Honour <code>prefers-reduced-motion</code> by dropping the transition
+        entirely. The bar still moves — it simply arrives without travelling,
+        which is the point of the setting.
+      </p>
+    </section>
+
+    <section class="section" id="keyboard" tabindex="-1">
+      <h2>Keyboard and screen readers</h2>
+      <p>
+        <code>aria-current="location"</code> is the specific value for this
+        job. It means <em>this is the item in the set representing the user's
+        current position</em>. Not <code>page</code>, which is for the current
+        page within site navigation, and not <code>true</code>, which is the
+        vague fallback for when nothing more precise fits. Here something more
+        precise fits.
+      </p>
+      <p>
+        Set the attribute on exactly one link and remove it from the rest in
+        the same update. Toggling a class and forgetting the attribute is the
+        most common way this component ends up looking correct and announcing
+        nothing.
+      </p>
+      <p>
+        Give the sections <code>scroll-margin-top</code> as well. Fragment
+        navigation aligns the target to the top of the viewport, which is
+        underneath the sticky header — so the reader clicks a link and lands
+        on a section whose heading is hidden:
+      </p>
+<pre><code>.section {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}</code></pre>
+      <p>
+        Then there is focus. Clicking a fragment link moves focus to the
+        target only if the target can receive it, so sections need
+        <code>tabindex="-1"</code>. Without it, focus stays on the link: a
+        keyboard user tabs onward and finds themselves back in the rail
+        instead of in the section they just chose.
+      </p>
+      <p>
+        Finally, a skip link. The rail sits between the header and the prose,
+        and a reader who wants the text should not have to tab through nine
+        entries to reach it.
+      </p>
+    </section>
+
+    <section class="section" id="edge-cases" tabindex="-1">
+      <h2>The edge cases that bite</h2>
+      <p>
+        Everything above is the happy path. These are the cases that separate
+        a demo from something you can ship:
+      </p>
+      <ul>
+        <li>
+          <strong>The last section is short.</strong> It never reaches the
+          activation line, so it never becomes current, so the final entry in
+          your rail is dead. Test by scrolling to the very bottom — this one
+          is in almost every hand-rolled scrollspy.
+        </li>
+        <li>
+          <strong>Two sections in the zone.</strong> Both report intersecting.
+          A callback-only implementation picks whichever arrived last in the
+          entries array, which is not a rule, and the result flickers.
+        </li>
+        <li>
+          <strong>Fast scrolling.</strong> Entries describe the moment the
+          crossing happened, not the moment you read them. Recompute from live
+          geometry and staleness stops mattering.
+        </li>
+        <li>
+          <strong>Resize.</strong> The activation zone is expressed in pixels
+          derived from the viewport and header. Both change. Rebuild the
+          observer rather than letting the zone drift out of alignment.
+        </li>
+        <li>
+          <strong>Deep links.</strong> Someone arrives with a fragment already
+          in the URL. The first measurement has to run on load, not on first
+          scroll, or the rail starts out contradicting the page.
+        </li>
+        <li>
+          <strong>Missing targets.</strong> A link pointing at an id that no
+          longer exists should be skipped when pairing links to sections —
+          not left to throw on a null element halfway through a scroll.
+        </li>
+      </ul>
+      <p>
+        None of these are exotic. They are the ordinary conditions of a real
+        page: variable content lengths, real devices, real people arriving
+        from search results. A component that handles them is the difference
+        between a rail readers trust and one they learn to ignore.
+      </p>
+      <p class="article-end">
+        Scroll back up, or use the rail — the indicator tracks in both
+        directions, and the first and last sections both resolve.
+      </p>
+    </section>
+  </main>
+</div>
+
+<script src="./scrollspy.js"></script>
+<script>
+  Scrollspy.init({
+    nav: document.getElementById('toc'),
+    linkSelector: '.toc-link',
+    header: document.querySelector('.site-header'),
+    indicator: document.getElementById('toc-indicator'),
+  });
+
+  // Enable smooth scrolling only once the browser has finished honouring any
+  // fragment in the URL, so arriving at a deep link is an instant jump while
+  // clicking a rail link still glides.
+  window.addEventListener('load', function () {
+    requestAnimationFrame(function () {
+      document.documentElement.classList.add('js-smooth-scroll');
+    });
+  });
+</script>
+</body>
+</html>
